@@ -30,7 +30,7 @@ from pathlib import Path
 from . import words
 
 MIN_START_BID = Decimal("5")
-SELLER_CODE = "TKOT"   # TKOT Sales (our company); must match the seller code in Auction Flex 360
+SELLER_CODE = "969e5a99-3"   # TKOT Sales customer code in Auction Flex 360 (Diane 11/29/2026)
 
 # Header names match the Auction Flex 360 "Import Lots" fields, so they map themselves.
 COLUMNS = ["Lot Number", "Seller Code", "Title", "Description", "Quantity",
