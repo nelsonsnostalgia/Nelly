@@ -15,13 +15,14 @@ def items():
 
 def test_rows_and_bids(tmp_path):
     rows = hibid.build_rows(items(), first_lot=10)
-    assert [r["Lot"] for r in rows] == ["10", "11"]
-    assert rows[0]["Starting Bid"] == "5" and rows[1]["Starting Bid"] == "18"
+    assert [r["Lot Number"] for r in rows] == ["10", "11"]
+    assert rows[0]["Start Bid Each"] == "5" and rows[1]["Start Bid Each"] == "18"
     assert rows[0]["Title"] == "Imitation pearl necklace" and "Off-white" in rows[0]["Description"]
     p = hibid.write_csv(rows, tmp_path / "lots.csv")
     got = list(csv.reader(p.open()))
+    assert rows[0]["Seller Code"] == "NN" and "SKU NN-1" in rows[0]["Description"]
     assert got[0] == hibid.COLUMNS and len(got) == 3
 
 
 def test_photo_names():
-    assert hibid.photo_names(items(), 10) == [("a.JPG", "10-1.jpg"), ("b.jpg", "10-2.jpg"), ("c.jpg", "11-1.jpg")]
+    assert hibid.photo_names(items(), 10) == [("a.JPG", "10_1.jpg"), ("b.jpg", "10_2.jpg"), ("c.jpg", "11_1.jpg")]
