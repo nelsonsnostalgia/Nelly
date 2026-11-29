@@ -20,7 +20,7 @@ def test_rows_and_bids(tmp_path):
     assert rows[0]["Title"] == "Imitation pearl necklace" and "Off-white" in rows[0]["Description"]
     p = hibid.write_csv(rows, tmp_path / "lots.csv")
     got = list(csv.reader(p.open()))
-    assert rows[0]["Seller Code"] == "NN" and "SKU NN-1" in rows[0]["Description"]
+    assert rows[0]["Seller Code"] == "TKOT" and "SKU NN-1" in rows[0]["Description"]
     assert got[0] == hibid.COLUMNS and len(got) == 3
 
 
