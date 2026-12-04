@@ -30,6 +30,8 @@ from pathlib import Path
 from . import words
 
 MIN_START_BID = Decimal("5")
+MAX_TITLE = 50   # HiBid title limit (Diane 12/4/2026)
+FILLER = {"w", "with", "and", "for", "the", "a", "of", "in", "on", "to", "&", "|", "-"}
 SELLER_CODE = "969e5a99-3"   # TKOT Sales customer code in Auction Flex 360 (Diane 11/29/2026)
 
 # Header names match the Auction Flex 360 "Import Lots" fields, so they map themselves.
@@ -51,6 +53,33 @@ class AuctionItem:
     note: str = ""
 
 
+def short_title(title: str, limit: int = MAX_TITLE) -> str:
+    """Fit HiBid's 50-character title limit: drop filler words, then cut at a whole word."""
+    t = " ".join(words.clean(title).split())
+    if len(t) <= limit:
+        return t
+    ws = [w for i, w in enumerate(t.split(" ")) if i == 0 or w.lower() not in FILLER]
+    out = ""
+    for w in ws:
+        if len((out + " " + w).strip()) > limit:
+            break
+        out = (out + " " + w).strip()
+    return out or t[:limit]
+
+
+def bin_lot_numbers(bins: list[str]) -> list[str]:
+    """Lot number tells Eric where it is (Diane 12/4/2026): row, bin, item.
+    02 BIN 33, 5th item -> 23305.  01 BIN 01, 3rd item -> 10103."""
+    import re
+    seen: dict[tuple[int, int], int] = {}
+    out = []
+    for b in bins:
+        row, bn = (int(n) for n in re.findall(r"\d+", b)[:2])
+        seen[(row, bn)] = seen.get((row, bn), 0) + 1
+        out.append(f"{row}{bn:02d}{seen[(row, bn)]:02d}")
+    return out
+
+
 def starting_bid(item: AuctionItem) -> Decimal:
     return max(MIN_START_BID, Decimal(str(item.cost))).quantize(Decimal("1"))
 
@@ -58,7 +87,7 @@ def starting_bid(item: AuctionItem) -> Decimal:
 def build_rows(items: list[AuctionItem], first_lot: int = 1, seller_code: str = SELLER_CODE) -> list[dict]:
     rows = []
     for n, it in enumerate(items, start=first_lot):
-        title, desc = words.clean(it.title), words.clean(it.description)
+        title, desc = short_title(it.title), words.clean(it.description)
         words.check(title, desc)
         desc += f"\n\nShips insured, no signature needed. SKU {it.sku}"
         rows.append({

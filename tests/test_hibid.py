@@ -26,3 +26,9 @@ def test_rows_and_bids(tmp_path):
 
 def test_photo_names():
     assert hibid.photo_names(items(), 10) == [("a.JPG", "10_1.jpg"), ("b.jpg", "10_2.jpg"), ("c.jpg", "11_1.jpg")]
+
+
+def test_short_title_and_bin_lots():
+    t = hibid.short_title("Carolee Gold Tone Beaded and Imitation Pearl Statement Necklace w Adjustable Chain")
+    assert len(t) <= 50 and t.startswith("Carolee Gold Tone Beaded Imitation")
+    assert hibid.bin_lot_numbers(["01 BIN 01", "01 Bin 01", "2 bin 33"]) == ["10101", "10102", "23301"]
