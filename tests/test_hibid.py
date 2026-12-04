@@ -25,7 +25,7 @@ def test_rows_and_bids(tmp_path):
 
 
 def test_photo_names():
-    assert hibid.photo_names(items(), 10) == [("a.JPG", "10_1.jpg"), ("b.jpg", "10_2.jpg"), ("c.jpg", "11_1.jpg")]
+    assert hibid.photo_names(items(), 10) == [("a.JPG", "10-1.jpg"), ("b.jpg", "10-2.jpg"), ("c.jpg", "11-1.jpg")]
 
 
 def test_short_title_and_bin_lots():

@@ -5,7 +5,7 @@ How it works (plain words):
 2. NELLY numbers the lots 1, 2, 3... and writes one spreadsheet (.csv).
    In Auction Flex 360: Lot List > "Import Lots" > Choose File > Go to Next Step.
    The column names already match, so each one maps itself. Then Next > Import.
-3. NELLY renames copies of the photos by lot number (12_1.jpg, 12_2.jpg ...).
+3. NELLY renames copies of the photos by lot number (12-1.jpg, 12-2.jpg ...).
    In Auction Flex 360: Lot List > "Import Images" > drop the whole folder in >
    "Upload # Images" > Done. Each photo lands on the right lot.
 4. The auction is set up and started in AuctionFlex. HiBid has no way for NELLY
@@ -111,11 +111,11 @@ def write_csv(rows: list[dict], path: Path | str) -> Path:
 
 
 def photo_names(items: list[AuctionItem], first_lot: int = 1) -> list[tuple[str, str]]:
-    """(original photo, new name) pairs: lot 12's photos become 12_1.jpg, 12_2.jpg ..."""
+    """(original photo, new name) pairs: lot 12's photos become 12-1.jpg, 12-2.jpg ..."""
     out = []
     for n, it in enumerate(items, start=first_lot):
         for i, src in enumerate(it.photos, start=1):
-            out.append((src, f"{n}_{i}{Path(src).suffix.lower() or '.jpg'}"))
+            out.append((src, f"{n}-{i}{Path(src).suffix.lower() or '.jpg'}"))
     return out
 
 
