@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Shopify__graphql_mutation",
+      "Bash(curl -s -X POST https://shopify-staged-uploads.storage.googleapis.com/:*)"
+    ]
+  }
+}
